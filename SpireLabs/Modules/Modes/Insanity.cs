@@ -3,6 +3,7 @@ using Exiled.API.Extensions;
 using Exiled.API.Features.Pickups;
 using Exiled.CustomItems.API.Features;
 using InventorySystem;
+using InventorySystem.Items;
 using LabApi.Features.Wrappers;
 using MEC;
 using ObscureLabs.API.Features;
@@ -13,6 +14,7 @@ using ObscureLabs.SpawnSystem;
 using PlayerRoles;
 using SpireLabs.GUI;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Pickup = Exiled.API.Features.Pickups.Pickup;
 using Player = Exiled.API.Features.Player;
@@ -64,7 +66,7 @@ namespace ObscureLabs.Modules.Gamemode_Handler.Modes
             //- Fun modules -//
             new Scp914Handler(),
             new RoundEndPVP(),
-            new EmotionRandomiser(),
+            new EmotionRandomiser()
 
         };
         public override List<Module> StartModules => new List<Module>
@@ -104,7 +106,7 @@ namespace ObscureLabs.Modules.Gamemode_Handler.Modes
                 {
                     for (int i = 0; i < 3; i++)
                     {
-                        var pickup = Pickup.CreateAndSpawn(InventoryItemLoader.AvailableItems.Values.GetRandomValue().ItemTypeId, r.Transform.position + (Vector3.one * UnityEngine.Random.Range(-2f, 2f)), Quaternion.identity);
+                        var pickup = Pickup.CreateAndSpawn(Exiled.API.Features.Items.Item.List.Where(x => Plugin.bannedItems.Contains(x.Type) == false).GetRandomValue().Type, r.Transform.position + (Vector3.one * UnityEngine.Random.Range(-2f, 2f)), Quaternion.identity);
                         if(pickup is Exiled.API.Features.Pickups.FirearmPickup gun)
                         {
                             gun.Ammo = gun.MaxAmmo;

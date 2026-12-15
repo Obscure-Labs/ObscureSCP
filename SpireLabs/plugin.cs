@@ -3,6 +3,7 @@ using Exiled.API.Features.Core.UserSettings;
 using Exiled.CustomItems.API.Features;
 using Exiled.Events.EventArgs.Player;
 using Exiled.Loader;
+using InventorySystem.Items;
 using MEC;
 using ObscureLabs.API.Features;
 using ObscureLabs.Configs;
@@ -46,6 +47,19 @@ namespace ObscureLabs
         };
 
         public static Vector3 PlayerDefaultGravity { get; } = new Vector3(0, -19.60f, 0);
+
+        public static List<ItemType> bannedItems = new()
+        {
+            ItemType.DebugRagdollMover,
+            ItemType.KeycardCustomManagement,
+            ItemType.KeycardCustomMetalCase,
+            ItemType.KeycardCustomSite02,
+            ItemType.KeycardCustomTaskForce,
+            ItemType.MarshmallowItem,
+            ItemType.Snowball,
+            ItemType.SpecialCoal,
+            ItemType.SCP330
+        };
 
         public override void OnEnabled()
         {
@@ -160,8 +174,10 @@ namespace ObscureLabs
                 if(m.IsInitializeOnStart == true)
                     m.Disable();
             }
+            Timing.KillCoroutines("guiRoutine");
             _modules.GetModule("GamemodeManager").Disable();
             _modules.Clear();
+            HudRenderer.globalHints.Clear();
             _modules.AddModule(new GamemodeManager());
             _modules.AddModules(*ReflctyScrip.GetStartupModules());
             _modules.GetModule("GamemodeManager").Enable();

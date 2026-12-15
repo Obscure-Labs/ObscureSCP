@@ -22,8 +22,8 @@ namespace ObscureLabs.API.Data
                     return "<b><color=#95c700>Asphyxiated</color></b>";
                 case EffectType.Bleeding:
                     return "<b><color=#750004>Bleeding</color></b>";
-                case EffectType.Blinded:
-                    return "<b><color=#394380>Blinded</color></b>";
+                case EffectType.Blindness:
+                    return "<b><color=#394380>Blindness</color></b>";
                 case EffectType.Burned:
                     return "<b><color=#de831b>Burned</color></b>";
                 case EffectType.Deafened:

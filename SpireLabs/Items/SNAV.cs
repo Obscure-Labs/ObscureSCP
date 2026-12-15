@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using InventorySystem.Items;
+using System.Collections.Generic;
 using Exiled.API.Features.Attributes;
 using Exiled.API.Features.Spawn;
 using Exiled.CustomItems.API.Features;

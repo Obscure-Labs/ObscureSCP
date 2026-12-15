@@ -79,7 +79,14 @@ namespace ObscureLabs.Modules.Gamemode_Handler.Core
                     }
                 }
 
-
+                if (ev.Door.Type.IsGate() && ev.Player.Items.Any(x => x is Keycard k && k.Permissions.HasFlag(KeycardPermissions.ExitGates) && ev.Player.IsHuman))
+                {
+                    ev.IsAllowed = true;
+                }
+                else
+                {
+                    ev.Door.PlaySound(DoorBeepType.PermissionDenied);
+                }
 
 
                 if (ev.Player.Items.Any(x => x is Keycard k && k.Permissions.HasFlag(ev.Door.KeycardPermissions.RemoveFlags(KeycardPermissions.ScpOverride)) && ev.Player.IsHuman))

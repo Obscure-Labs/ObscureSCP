@@ -1,6 +1,7 @@
 ﻿using Exiled.API.Features;
 using Exiled.API.Features.Items;
 using Exiled.CustomItems.API.Features;
+using InventorySystem.Items;
 using LabApi.Features.Wrappers;
 using MEC;
 using System;

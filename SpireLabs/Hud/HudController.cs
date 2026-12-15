@@ -50,7 +50,7 @@ namespace SpireLabs.GUI
 
         private void OnRestarting()
         {
-            HudRenderer.globalHints.Clear();
+            
         }
 
         private void OnSpawning(SpawningEventArgs ev)

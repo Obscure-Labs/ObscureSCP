@@ -6,7 +6,6 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using AdminToys;
-using ProjectMER;
 using Mirror;
 using Room = Exiled.API.Features.Room;
 using Player = Exiled.API.Features.Player;
@@ -71,7 +70,7 @@ namespace ObscureLabs.Modules.Gamemode_Handler.Core
 
         public override bool Enable()
         {
-            Exiled.Events.Handlers.Server.RoundStarted += OnRoundStarted;
+            //Exiled.Events.Handlers.Server.RoundStarted += OnRoundStarted;
 
             return base.Enable();
 
@@ -79,32 +78,31 @@ namespace ObscureLabs.Modules.Gamemode_Handler.Core
 
         public override bool Disable()
         {
-            foreach (GameObject gameObject in pickups)
-            {
-                foreach (Transform g in gameObject.GetComponentsInChildren<Transform>())
-                {
-                    NetworkServer.Destroy(g.gameObject);
-                }
-                GameObject.Destroy(gameObject);
+            //foreach (GameObject gameObject in pickups)
+            //{
+            //    foreach (Transform g in gameObject.GetComponentsInChildren<Transform>())
+            //    {
+            //        NetworkServer.Destroy(g.gameObject);
+            //    }
+            //    GameObject.Destroy(gameObject);
 
-            }
-            pickups.Clear();
+            //}
+            //pickups.Clear();
 
-            Exiled.Events.Handlers.Server.RoundStarted -= OnRoundStarted;
+            //Exiled.Events.Handlers.Server.RoundStarted -= OnRoundStarted;
             return base.Disable();
         }
 
         public void PowerupTriggerEnter(Collider other, GameObject trigger)
         {
-            var itemList = Enum.GetValues(typeof(ItemType)).ToArray<ItemType>();
             int index = pickups.IndexOf(trigger);
 
             pickups.Remove(trigger.gameObject);
 
             Log.Debug($"Pickup Object: {trigger.gameObject.name} in index of: {index}");
             Player player = Player.Get(other);
-            var randomitem = new System.Random();
-            player.AddItem(itemList.ElementAt(randomitem.Next(0, itemList.Count() + 1)));
+
+            player.AddItem(Exiled.API.Features.Items.Item.List.Where(x => Plugin.bannedItems.Contains(x.Type) == false).GetRandomValue().Type);
 
             foreach (Transform g in trigger.gameObject.GetComponentsInChildren<Transform>())
             {

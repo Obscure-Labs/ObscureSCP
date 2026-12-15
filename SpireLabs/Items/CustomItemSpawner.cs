@@ -3,6 +3,7 @@ using Exiled.API.Extensions;
 using Exiled.API.Features;
 using Exiled.API.Features.Pickups;
 using Exiled.CustomItems.API.Features;
+using InventorySystem.Items;
 using LabApi.Events.Arguments.ServerEvents;
 using MEC;
 using ObscureLabs.API.Features;

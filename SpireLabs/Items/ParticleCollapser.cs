@@ -6,6 +6,7 @@ using Exiled.API.Features.Pickups.Projectiles;
 using Exiled.API.Features.Spawn;
 using Exiled.CustomItems.API.Features;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using MEC;
 using SpireSCP.GUI.API.Features;
 using System;
@@ -44,7 +45,7 @@ namespace ObscureLabs.Items
                 new()
                 {
                     Chance = 0,
-                    Location = Exiled.API.Enums.SpawnLocationType.InsideNukeArmory,
+                    Location = Exiled.API.Enums.SpawnLocationType.InsideSurfaceNuke,
                 },
                 new()
                 {
@@ -97,7 +98,7 @@ namespace ObscureLabs.Items
 
                 var target = ev.Position;
 
-                var light = Exiled.API.Features.Toys.Light.Create(target, null, Vector3.one, true, color);
+                var light = Exiled.API.Features.Toys.Light.Create(target, color);
                 light.Intensity = 1000000;
                 light.Range = 25;
                
@@ -140,7 +141,7 @@ namespace ObscureLabs.Items
                     if (player1.Role.Side != ev.Player.Role.Side)
                     {
                         ev.Player.ShowHitMarker();
-                        player1.Hurt(150, DamageType.Explosion);
+                        player1.Hurt(150, DamageType.ExplosionCustom);
                         player1.EnableEffect(EffectType.Burned, 30, true);
                     }
                 }

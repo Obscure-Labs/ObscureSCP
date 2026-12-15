@@ -80,7 +80,7 @@ namespace ObscureLabs.Modules.Gamemode_Handler.Core
                 player.Hurt(10);
                 pickup.Destroy();
 
-                var randomItemType = InventoryItemLoader.AvailableItems.Values.GetRandomValue().ItemTypeId;
+                var randomItemType = Exiled.API.Features.Items.Item.List.Where(x => Plugin.bannedItems.Contains(x.Type) == false).GetRandomValue().Type;
 
                 Pickup.CreateAndSpawn(randomItemType, pickup.Position, pickup.Rotation);
 

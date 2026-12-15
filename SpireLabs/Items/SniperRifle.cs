@@ -5,6 +5,7 @@ using Exiled.API.Features.Attributes;
 using Exiled.API.Features.Spawn;
 using Exiled.CustomItems.API.Features;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using InventorySystem.Items.Firearms.Attachments;
 using SpireSCP.GUI.API.Features;
 using System;
@@ -32,7 +33,7 @@ namespace ObscureLabs.Items
                 new()
                 {
                     Chance = 0,
-                    Location = Exiled.API.Enums.SpawnLocationType.InsideNukeArmory,
+                    Location = Exiled.API.Enums.SpawnLocationType.InsideSurfaceNuke,
                 }
             },
         };

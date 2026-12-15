@@ -32,7 +32,7 @@ namespace ObscureLabs.Items.Rebalances
 
         private void Attacking(HurtingEventArgs ev)
         {
-            if (ev.DamageHandler.Type == Exiled.API.Enums.DamageType.MicroHid)
+            if (ev.DamageHandler.Type == Exiled.API.Enums.DamageType.MicroHidPrimaryFire)
             {
                 ev.Amount = ev.Amount * 0.65f;
             }

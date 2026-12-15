@@ -1,4 +1,5 @@
-﻿using ObscureLabs.API.Features;
+﻿using InventorySystem.Items;
+using ObscureLabs.API.Features;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -51,8 +52,7 @@ namespace ObscureLabs.Modules.Gamemode_Handler.Core
         {
             new("RandomItem", "You got a random item!", (Player) =>
             {
-                var vals = Enum.GetValues(typeof(ItemType));
-                Player.AddItem((ItemType)vals.GetValue(UnityEngine.Random.Range(0, vals.Length)));
+                Player.AddItem(Item.List.Where(x => Plugin.bannedItems.Contains(x.Type) == false).GetRandomValue().Type);
                 return true;
             }),
             new("AddHp50", "You gained <color=green>50</color> HP!", (Player) =>
@@ -124,7 +124,7 @@ namespace ObscureLabs.Modules.Gamemode_Handler.Core
             }),
             new("GLOW", "<color=yellow>DAMB THAT'S BRIGHT</color>", (Player) =>
             {
-                Exiled.API.Features.Toys.Light li = Exiled.API.Features.Toys.Light.Create(new Vector3(Player.Transform.position.x, Player.Transform.position.y + 1.2f, Player.Transform.position.z), Vector3.zero, Vector3.one, false);
+                Exiled.API.Features.Toys.Light li = Exiled.API.Features.Toys.Light.Create(new Vector3(Player.Transform.position.x, Player.Transform.position.y + 1.2f, Player.Transform.position.z), Color.yellow);
                 li.Range = 45f;
                 li.Intensity = 9999f;
                 li.Color = Color.yellow;

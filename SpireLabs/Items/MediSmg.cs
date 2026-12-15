@@ -4,6 +4,7 @@ using Exiled.API.Features.Attributes;
 using Exiled.API.Features.Spawn;
 using Exiled.CustomItems.API.Features;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using MEC;
 using System.Collections.Generic;
 using UnityEngine;
@@ -97,7 +98,7 @@ namespace ObscureLabs.Items
 
         public IEnumerator<float> PylonLight(Player p)
         {
-            Light light = Light.Create(p.GameObject.transform.position, new Vector3(90, 0, 0), Vector3.one, false, Color.green);
+            Light light = Light.Create(p.GameObject.transform.position, Color.green);//Light.Create(p.GameObject.transform.position, new Vector3(90, 0, 0), Vector3.one, false, Color.green);
             light.Intensity = 0f;
             light.Range = 0.0f;
             light.LightType = LightType.Point;

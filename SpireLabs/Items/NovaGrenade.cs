@@ -5,6 +5,7 @@ using Exiled.API.Features.Items;
 using Exiled.API.Features.Pickups.Projectiles;
 using Exiled.API.Features.Spawn;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using MEC;
 using SpireSCP.GUI.API.Features;
 using System.Collections.Generic;
@@ -92,7 +93,7 @@ namespace ObscureLabs.Items
 
             g.Destroy();
 
-            var light = Exiled.API.Features.Toys.Light.Create(target, null, Vector3.one, true, color);
+            var light = Exiled.API.Features.Toys.Light.Create(target, color);//Exiled.API.Features.Toys.Light.Create(target, null, Vector3.one, true, color);
             light.Intensity = 0;
             light.Range = 0;
             light.MovementSmoothing = 60;

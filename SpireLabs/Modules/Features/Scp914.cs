@@ -3,6 +3,7 @@ using Exiled.API.Features;
 using Exiled.API.Features.Pickups;
 using Exiled.CustomItems.API.Features;
 using Exiled.Events.EventArgs.Scp914;
+using InventorySystem.Items;
 using MEC;
 using ObscureLabs.API.Data;
 using ObscureLabs.API.Features;
@@ -107,7 +108,7 @@ namespace ObscureLabs.Modules.Gamemode_Handler.Core
 
             if (setting == Scp914.Scp914KnobSetting.Rough)
             {
-                p.EnableEffect(EffectType.Blinded, 2, false);
+                p.EnableEffect(EffectType.Blindness, 2, false);
                 if (rng > 20) { Manager.SendHint(p, $"You were {rng - 20} points away from the result you were looking for...", 5f); yield break; }
                 var goodRoom = false;
                 //what the magic number

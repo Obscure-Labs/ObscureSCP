@@ -18,7 +18,7 @@ namespace ObscureLabs.API.Features
         {
             foreach(Module module in InitModules)
             {
-                Plugin.Instance._modules.AddModule(&module);
+                Plugin.Instance._modules.AddModule(module);
                 Plugin.Instance._modules.GetModule(module.Name).Enable();
             }
             return true;

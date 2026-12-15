@@ -4,6 +4,7 @@ using Exiled.API.Features.Attributes;
 using Exiled.API.Features.Spawn;
 using Exiled.CustomItems.API.Features;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using InventorySystem.Items.Firearms.Attachments;
 using MEC;
 using System;
@@ -63,7 +64,7 @@ namespace ObscureLabs.Items
                 new()
                 {
                     Chance = 0,
-                    Location = Exiled.API.Enums.SpawnLocationType.InsideNukeArmory,
+                    Location = Exiled.API.Enums.SpawnLocationType.InsideSurfaceNuke,
                 }
             },
         };
@@ -105,13 +106,7 @@ namespace ObscureLabs.Items
             Color color = colors[UnityEngine.Random.Range(0, colors.Count())];
             ev.Firearm.MagazineAmmo = ev.Firearm.MaxMagazineAmmo;
 
-            Exiled.API.Features.Toys.Primitive projectile = Exiled.API.Features.Toys.Primitive.Create(ev.Player.Position + new Vector3(0f, -2, 0f), (ev.Player.CameraTransform.rotation * Quaternion.Euler(90f, 0f, 0f)).eulerAngles, new Vector3(1f, 0.01f, 1f), false); ;
-            projectile.Type = PrimitiveType.Capsule;
-            projectile.Color = color;
-
-
-            projectile.Scale = new Vector3(0.035f, 0.07f, 0.035f);
-            projectile.Collidable = false;
+            Primitive projectile = Primitive.Create(null, ev.Player.Position + new Vector3(0f, -2, 0f), ev.Player.CameraTransform.rotation * Quaternion.Euler(90f, 0f, 0f), new Vector3(0.035f, 0.07f, 0.035f), AdminToys.PrimitiveToyType.Capsule, AdminToys.PrimitiveFlags.Visible, color, false);
 
             projectile.Spawn();
             Timing.RunCoroutine(ShootCoroutine(projectile, ev));
