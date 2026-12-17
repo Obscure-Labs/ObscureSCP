@@ -13,3 +13,5 @@ SpireLabs/obj/
 .idea/
 .vs/ObscureLabs/CopilotIndices/17.14.1641.39856/SemanticSymbols.db
 .vs/ObscureLabs/CopilotIndices/17.14.1641.39856/CodeChunks.db
+SpireLabs/ObscureLabs.csproj
+ObscureLabs.sln.DotSettings.user
