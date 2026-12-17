@@ -9,7 +9,7 @@ namespace ObscureLabs.API.Data
             Type = type;
             Duration = duration;
         }
-
+        
         public EffectType Type { get; }
 
         public float Duration { get; }
@@ -80,6 +80,10 @@ namespace ObscureLabs.API.Data
                     return "<b><color=#687fad>Strangled</color></b>";
                 case EffectType.SilentWalk:
                     return "<b><color=#a9a9a9>Silent Walk</color></b>";
+                case EffectType.Hexed:
+                    return "<b><color=#f2f3f5>Hexed</color></b>";
+                case EffectType.Scp1509Resurrected:
+                    return "<b><color=#01ff01>Resurrected</color></b>";
             }
 
             return string.Empty;
