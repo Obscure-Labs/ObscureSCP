@@ -26,10 +26,8 @@ namespace ObscureLabs.Modules.Gamemode_Handler
             selectedGamemode = null;
 
             LabApi.Events.Handlers.ServerEvents.RoundStarted += OnRoundStarted;
-            LabApi.Events.Handlers.ServerEvents.RoundRestarted += OnRoundRestarted;
             LabApi.Events.Handlers.ServerEvents.RoundEnded += OnRoundEnded;
-
-            //Selected gamemode round
+            
             selectedGamemode = _gamemodes[UnityEngine.Random.Range(0, _gamemodes.Count())];
             Log.Warn($"[GamemodeManager] Gamemode {selectedGamemode.Name} was selected.");
             selectedGamemode.PreInitialise();
@@ -39,10 +37,9 @@ namespace ObscureLabs.Modules.Gamemode_Handler
 
         public override bool Disable()
         {
-            //selectedGamemode.Stop();
             LabApi.Events.Handlers.ServerEvents.RoundStarted -= OnRoundStarted;
-            LabApi.Events.Handlers.ServerEvents.RoundRestarted -= OnRoundRestarted;
             LabApi.Events.Handlers.ServerEvents.RoundEnded -= OnRoundEnded;
+            selectedGamemode?.Stop();
             Log.Info($"[GamemodeManager] Disabling gamemode manager.");
             return base.Disable();
         }
@@ -53,11 +50,6 @@ namespace ObscureLabs.Modules.Gamemode_Handler
         }
 
         private void OnRoundEnded(RoundEndedEventArgs ev)
-        {
-            selectedGamemode.Stop();
-        }
-
-        private void OnRoundRestarted()
         {
             selectedGamemode.Stop();
         }

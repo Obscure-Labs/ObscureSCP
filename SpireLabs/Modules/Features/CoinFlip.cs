@@ -142,7 +142,7 @@ namespace ObscureLabs.Modules.Gamemode_Handler.Core
                 }
                 catch
                 {
-                    Player.Vaporize();    
+                    Player.Vaporize(Player);    
                 }
                 return true;
             }),
@@ -162,7 +162,7 @@ namespace ObscureLabs.Modules.Gamemode_Handler.Core
                 float chance = (int)UnityEngine.Random.Range(1f, 3f);
                 if (chance == 1)
                 {
-                    Player.Vaporize();
+                    Player.Vaporize(Player);
                 }
                 else if (chance == 2)
                 {
