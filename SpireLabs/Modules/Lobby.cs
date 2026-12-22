@@ -137,7 +137,7 @@ namespace ObscureLabs.Modules
         {
             if (Exiled.API.Features.Round.IsLobby)
             {
-                if (ev.Player != null)
+                if (ev.Player != null && ev.Player != Server.Host)
                 {
                     Manager.SendHint(ev.Player, "You have been sent to the pregame lobby, Waiting for players!", 5);
                     // ev.Player.IsGodModeEnabled = true;

@@ -35,7 +35,7 @@ namespace ObscureLabs.Modules.Gamemode_Handler.Modes
         {
                         new MvpSystem(),
             new LightHandler(),
-            new Lobby(),
+            //new Lobby(),
             new SSSStuff(),
             new ProximityChat(),
 

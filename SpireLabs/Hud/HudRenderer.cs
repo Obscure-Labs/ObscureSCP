@@ -140,6 +140,7 @@ namespace ObscureLabs.Hud
 
         internal static IEnumerator<float> RenderUI(ReferenceHub p)
         {
+            if(p == ReferenceHub.HostHub) { yield break; }
             hint[p.PlayerId] = new();//{new Hint("THIS IS A PERM HINT", 0f, HintPosition.PmtHint), new Hint("THIS IS A GMD INFO HINT", 0f, HintPosition.GmdInfo) };
             yield return Timing.WaitForSeconds(5f);
             Timing.RunCoroutine(EffectChecker(p));

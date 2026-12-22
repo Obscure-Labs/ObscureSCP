@@ -25,6 +25,7 @@ namespace SpireSCP.GUI.API.Features
         /// <param name="Time">The amount of time that hint should be displayed for.</param>
         public static void SendHint(Player Player, string Hint, float Time)
         {
+            if (Player == Server.Host) return;
             Timing.RunCoroutine(HudRenderer.SendHintCoroutine(Player.ReferenceHub, Hint, Time, HudRenderer.HintPosition.TmpHint));
             //Timing.RunCoroutine(HudHandler.SendHintCoroutine(Player, Hint, Time));
         }
